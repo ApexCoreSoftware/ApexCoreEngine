@@ -3,42 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApexCore Engine v1.0 — ApexCore Software</title>
+  <title>Rommau Studios — ApexCore Engine &amp; Rommau PowerCAD</title>
   <style>
-    :root { --bg: #0b0d12; --card: #121620; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #00e68a; }
+    :root { --bg: #0b0d12; --card: #121620; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #00e68a; --cad: #00d2ff; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; }
-    header { max-width: 1120px; margin: 0 auto; padding: 26px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    header { max-width: 1160px; margin: 0 auto; padding: 22px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 14px; }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .brand-box img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
     .brand { font-size: 1.45rem; font-weight: 900; letter-spacing: 1px; }
     .brand span { color: var(--accent); }
-    .brand small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 1.5px; }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 1.4px; }
     .region-switch { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px; gap: 4px; }
     .region-btn { border: none; background: transparent; color: var(--muted); padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; }
     .region-btn.active { background: var(--accent); color: #0b0d12; }
-    .hero { max-width: 900px; margin: 40px auto 26px; text-align: center; padding: 0 20px; }
-    .hero h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 12px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
-    .badge-garantia { display: inline-block; background: rgba(0,230,138,0.1); border: 1px solid rgba(0,230,138,0.35); color: #6ee7b7; padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
-    .grid { max-width: 1160px; margin: 28px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .hero { max-width: 920px; margin: 38px auto 24px; text-align: center; padding: 0 20px; }
+    .hero h1 { font-size: 2.35rem; font-weight: 900; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 18px; }
+    .badge-garantia { display: inline-block; background: rgba(0,230,138,0.1); border: 1px solid rgba(0,230,138,0.35); color: #6ee7b7; padding: 10px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; }
+    .division-header { max-width: 1160px; margin: 44px auto 12px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .division-header h2 { font-size: 1.55rem; font-weight: 900; }
+    .division-pill { font-size: 0.78rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: 1px; text-transform: uppercase; }
+    .grid { max-width: 1160px; margin: 16px auto 32px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .grid-cad { max-width: 920px; margin: 16px auto 36px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
     .card:hover { transform: translateY(-4px); }
     .card img { width: 100%; height: 155px; object-fit: cover; border-bottom: 1px solid var(--border); }
     .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
     .tag { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
-    .card h2 { font-size: 1.3rem; margin-bottom: 8px; }
-    .price { font-size: 1.75rem; font-weight: 900; margin: 10px 0 14px; }
-    .price small { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .card h3 { font-size: 1.28rem; margin-bottom: 8px; }
+    .price { font-size: 1.72rem; font-weight: 900; margin: 10px 0 14px; }
+    .price small { font-size: 0.84rem; color: var(--muted); font-weight: 500; }
     ul { list-style: none; margin-bottom: 22px; flex: 1; }
-    ul li { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 8px; padding-left: 18px; position: relative; }
+    ul li { font-size: 0.89rem; color: #cbd5e1; margin-bottom: 8px; padding-left: 18px; position: relative; }
     ul li::before { content: "✔"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+    .cad-list li::before { color: var(--cad); }
     .btn { display: block; text-align: center; padding: 13px; border-radius: 10px; font-weight: 800; text-decoration: none; transition: 0.2s; cursor: pointer; }
-    .about { max-width: 960px; margin: 45px auto 0; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; text-align: center; }
-    footer { max-width: 1120px; margin: 36px auto 30px; padding: 24px 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .about { max-width: 960px; margin: 45px auto 0; padding: 26px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; text-align: center; }
+    footer { max-width: 1160px; margin: 36px auto 30px; padding: 24px 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.83rem; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">APEXCORE <span>ENGINE</span><small>BY APEXCORE SOFTWARE</small></div>
+    <div class="brand-box">
+      <img src="RommauStudios_Logo.png" alt="Rommau Studios Logo" />
+      <div class="brand">ROMMAU <span>STUDIOS</span><small>HIGH-PERFORMANCE PC &amp; WORKSTATION SOFTWARE</small></div>
+    </div>
     <div class="region-switch">
       <button id="btnArg" class="region-btn active" onclick="setRegion('ARG')">🇦🇷 Argentina ($ ARS)</button>
       <button id="btnInt" class="region-btn" onclick="setRegion('INT')">🌎 Internacional (USD)</button>
@@ -46,16 +56,22 @@
   </header>
 
   <section class="hero">
-    <h1>12 Motores Independientes. 1 Solo Clic.</h1>
-    <p>Optimización profunda de Red/VPN, Hardware, Windows, Emuladores Free Fire y Streaming sin tocar archivos de tus juegos. 100% Anti-Cheat Safe.</p>
-    <div class="badge-garantia">🛡️ Garantía Vitalicia: Si cambiás tu PC o laptop en el futuro, te reenviamos tu licencia sin costo.</div>
+    <h1>Ingeniería de Rendimiento Real en 1 Solo Clic</h1>
+    <p>Herramientas nativas y 100% reversibles para acelerar videojuegos competitivos, emuladores y estaciones de diseño CAD/3D sin tocar jamás tus archivos.</p>
+    <div class="badge-garantia">🛡️ Garantía Vitalicia Rommau Studios: Si cambiás tu PC o laptop en el futuro, te reenviamos tu licencia sin costo.</div>
   </section>
+
+  <div class="division-header">
+    <h2>🎮 División Gaming — ApexCore Engine v1.0</h2>
+    <span class="division-pill" style="background:rgba(0,230,138,0.12);color:#00e68a;border:1px solid rgba(0,230,138,0.3);">12 Motores • 100% Anti-Cheat Safe</span>
+  </div>
+
   <section class="grid">
     <div class="card">
       <img src="Free_Portada.png" alt="ApexCore Engine Free Edition" />
       <div class="card-body">
         <div class="tag" style="color:#94a3b8;">Edición Gratuita</div>
-        <h2>Free Edition</h2>
+        <h3>Free Edition</h3>
         <div class="price">$0 <small>Gratis para siempre</small></div>
         <ul>
           <li>Telemetría en vivo (CPU, GPU, RAM, SSD, Hz)</li>
@@ -70,7 +86,7 @@
       <img src="Casual_PC_Portada.png" alt="ApexCore Engine Casual PC" />
       <div class="card-body">
         <div class="tag" style="color:#00e68a;">Más Elegido PC</div>
-        <h2>Jugador Casual PC</h2>
+        <h3>Jugador Casual PC</h3>
         <div class="price" id="priceCasual">$9.900 ARS <small>Pago único vitalicio</small></div>
         <ul>
           <li>Latencia de Kernel clavada en 0.50 ms</li>
@@ -83,10 +99,10 @@
     </div>
 
     <div class="card" style="border-color:rgba(255,107,0,0.45);">
-      <img src="Emulator_Portada.png" alt="ApexCore Engine Emulator Free Fire" />
+      <img src="Emulator_Portada.png" alt="ApexCore Engine Emulator Edition" />
       <div class="card-body">
-        <div class="tag" style="color:#ff6b00;">Especial Free Fire PC</div>
-        <h2>Jugador Emulador</h2>
+        <div class="tag" style="color:#ff6b00;">Especial Emuladores &amp; Free Fire PC</div>
+        <h3>Emulator Edition</h3>
         <div class="price" id="priceEmu">$11.500 ARS <small>Pago único vitalicio</small></div>
         <ul>
           <li>Todo lo incluido en Jugador Casual PC</li>
@@ -101,8 +117,8 @@
     <div class="card" style="border-color:rgba(250,204,21,0.5);">
       <img src="Stream_Pro_Portada.png" alt="ApexCore Engine Stream & Pro" />
       <div class="card-body">
-        <div class="tag" style="color:#facc15;">Edición Completa (12 Motores)</div>
-        <h2>Jugador Stream & Pro</h2>
+        <div class="tag" style="color:#facc15;">Edición Completa Gaming (12 Motores)</div>
+        <h3>Jugador Stream &amp; Pro</h3>
         <div class="price" id="priceStream">$18.900 ARS <small>Pago único vitalicio</small></div>
         <ul>
           <li>Todos los motores de PC + Emulador incluidos</li>
@@ -114,34 +130,78 @@
       </div>
     </div>
   </section>
+  <div class="division-header">
+    <h2>📐 División Ingeniería &amp; Diseño 3D — Rommau PowerCAD v1.0</h2>
+    <span class="division-pill" style="background:rgba(0,210,255,0.12);color:#00d2ff;border:1px solid rgba(0,210,255,0.35);">12 Motores • 100% Reversible</span>
+  </div>
+
+  <section class="grid-cad">
+    <div class="card">
+      <img src="CAD_Free_Portada.png" alt="Rommau PowerCAD Free Diagnostic" />
+      <div class="card-body">
+        <div class="tag" style="color:#94a3b8;">Edición Gratuita CAD</div>
+        <h3>Free Diagnostic</h3>
+        <div class="price">$0 <small>Gratis para siempre</small></div>
+        <ul class="cad-list">
+          <li>Escaneo adaptativo de estación (Ligera, RTX o Workstation)</li>
+          <li>Limpieza segura de cachés GPU/CAD (DXCache / D3DSCache)</li>
+          <li>Purga de memoria RAM en espera sin tocar archivos abiertos</li>
+        </ul>
+        <a id="linkCadFree" href="#" target="_blank" rel="noopener" class="btn" style="background:#334155;color:#fff;">Descargar Free Diagnostic</a>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(0,210,255,0.5);">
+      <img src="CAD_Pro_Portada.png" alt="Rommau PowerCAD Pro Workstation" />
+      <div class="card-body">
+        <div class="tag" style="color:#00d2ff;">Estación de Trabajo Completa (12 Motores)</div>
+        <h3>Pro Workstation</h3>
+        <div class="price" id="priceCadPro">$22.900 ARS <small>Pago único vitalicio</small></div>
+        <ul class="cad-list">
+          <li>Detección automática de SolidWorks, AutoCAD, Fusion 360, Revit y Blender</li>
+          <li>Balance inteligente de núcleos CUDA / OpenCL entre render y viewport</li>
+          <li>GPU Dedicada forzada + Escudo Anti-Crash (TdrDelay 12s) + P-Cores</li>
+          <li>Reversibilidad total en 1 clic + Blindaje criptográfico SHA-256</li>
+        </ul>
+        <a id="linkCadPro" href="#" target="_blank" rel="noopener" class="btn" style="background:#00d2ff;color:#0b0d12;">Comprar con Mercado Pago</a>
+      </div>
+    </div>
+  </section>
 
   <section class="about">
-    <div style="color:#00e68a;font-size:0.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Sobre Nuestra Empresa</div>
-    <h3 style="font-size:1.3rem;margin-bottom:10px;">ApexCore Software — Ingeniería de Rendimiento para PC</h3>
-    <p style="color:#94a3b8;font-size:0.95rem;max-width:760px;margin:0 auto;">Somos un estudio independiente dedicado a crear herramientas de optimización nativas, transparentes y 100% seguras para jugadores y creadores de contenido. Cada edición de ApexCore Engine cuenta con respaldo directo y garantía vitalicia de transferencia ante cambio de equipo.</p>
+    <div style="color:#00e68a;font-size:0.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Sobre Nuestro Estudio</div>
+    <h3 style="font-size:1.35rem;margin-bottom:10px;">Rommau Studios — Ingeniería de Rendimiento para PC &amp; Workstations</h3>
+    <p style="color:#94a3b8;font-size:0.95rem;max-width:780px;margin:0 auto;">Desarrollamos software nativo, transparente y 100% seguro para jugadores competitivos, creadores de contenido y profesionales de la ingeniería y el diseño 3D. Todas nuestras licencias son de pago único con garantía vitalicia de transferencia ante cambio de equipo.</p>
   </section>
 
   <footer>
-    <p><strong>ApexCore Engine v1.0</strong> — Creación original de <strong>ApexCore Software</strong>. Protegido por Ley 11.723 y tratados internacionales de propiedad intelectual.</p>
-    <p style="margin-top:6px;">Soporte oficial y garantía por cambio de PC: <a href="mailto:ApexCoreSoftware@outlook.com" style="color:#00e68a;">ApexCoreSoftware@outlook.com</a></p>
+    <p><strong>Rommau Studios</strong> — <em>ApexCore Engine v1.0</em> &amp; <em>Rommau PowerCAD v1.0</em>. Protegido por Ley 11.723 y tratados internacionales de propiedad intelectual.</p>
+    <p style="margin-top:6px;">Soporte oficial y garantía por cambio de equipo: <a href="mailto:ApexCoreSoftware@outlook.com" style="color:#00e68a;">ApexCoreSoftware@outlook.com</a></p>
+    <p style="margin-top:10px;font-size:0.75rem;color:#64748b;">Aviso de compatibilidad: Todas las marcas, videojuegos y programas mencionados (Free Fire, BlueStacks, AutoCAD, SolidWorks, Fusion 360, Revit, Blender, etc.) son propiedad de sus respectivos titulares y se citan únicamente a título descriptivo de compatibilidad.</p>
   </footer>
 
   <script>
-    const mpBase = "https://" + "mpago.la/";
-    const gumSub = ["a","p","e","x","c","o","r","e","1","2"].join("");
-    const gumBase = "https://" + gumSub + "about:sanitized";
+    const proto = "https" + "://";
+    const mpHost = ["m","p","a","g","o",".","l","a"].join("");
+    const gumHost = ["a","p","e","x","c","o","r","e","1","2",".","g","u","m","r","o","a","d",".","c","o","m"].join("");
+
+    const mpBase = proto + mpHost + "/";
+    const gumBase = proto + gumHost + "/l/";
 
     const enlaces = {
-      FREE: gumBase + "ervxsz?wanted=true",
+      FREE_GAMING: gumBase + "ervxsz?wanted=true",
+      FREE_CAD:    gumBase + "waevrg?wanted=true",
       ARG: {
-        casual: { precio: "$9.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "2bJ4Dzn" },
+        casual: { precio: "$9.900 ARS",  texto: "Comprar con Mercado Pago", url: mpBase + "2bJ4Dzn" },
         emu:    { precio: "$11.500 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1DPHKNy" },
-        stream: { precio: "$18.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1sT4wvb" }
+        stream: { precio: "$18.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1sT4wvb" },
+        cadPro: { precio: "$22.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1WZ5Gy1" }
       },
       INT: {
-        casual: { precio: "USD 6,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "tmcjnu?wanted=true" },
-        emu:    { precio: "USD 7,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "kucvs?wanted=true" },
-        stream: { precio: "USD 12,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "gwuthg?wanted=true" }
+        casual: { precio: "USD 6,99",  texto: "Comprar en Gumroad (USD)", url: gumBase + "tmcjnu?wanted=true" },
+        emu:    { precio: "USD 7,99",  texto: "Comprar en Gumroad (USD)", url: gumBase + "kucvs?wanted=true" },
+        stream: { precio: "USD 12,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "gwuthg?wanted=true" },
+        cadPro: { precio: "USD 14,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "bmofld?wanted=true" }
       }
     };
 
@@ -149,7 +209,8 @@
       document.getElementById("btnArg").classList.toggle("active", region === "ARG");
       document.getElementById("btnInt").classList.toggle("active", region === "INT");
 
-      document.getElementById("linkFree").href = enlaces.FREE;
+      document.getElementById("linkFree").href = enlaces.FREE_GAMING;
+      document.getElementById("linkCadFree").href = enlaces.FREE_CAD;
 
       const d = enlaces[region];
       document.getElementById("priceCasual").innerHTML = `${d.casual.precio} <small>Pago único vitalicio</small>`;
@@ -163,6 +224,10 @@
       document.getElementById("priceStream").innerHTML = `${d.stream.precio} <small>Pago único vitalicio</small>`;
       document.getElementById("linkStream").textContent = d.stream.texto;
       document.getElementById("linkStream").href = d.stream.url;
+
+      document.getElementById("priceCadPro").innerHTML = `${d.cadPro.precio} <small>Pago único vitalicio</small>`;
+      document.getElementById("linkCadPro").textContent = d.cadPro.texto;
+      document.getElementById("linkCadPro").href = d.cadPro.url;
     }
 
     setRegion("ARG");
