@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexCore Engine v1.0 — ApexCore Software</title>
+  <style>
+    :root { --bg: #0b0d12; --card: #121620; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #00e68a; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { max-width: 1120px; margin: 0 auto; padding: 26px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 1.45rem; font-weight: 900; letter-spacing: 1px; }
+    .brand span { color: var(--accent); }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; letter-spacing: 1.5px; }
+    .region-switch { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 4px; gap: 4px; }
+    .region-btn { border: none; background: transparent; color: var(--muted); padding: 9px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+    .region-btn.active { background: var(--accent); color: #0b0d12; }
+    .hero { max-width: 900px; margin: 40px auto 26px; text-align: center; padding: 0 20px; }
+    .hero h1 { font-size: 2.4rem; font-weight: 900; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; }
+    .badge-garantia { display: inline-block; background: rgba(0,230,138,0.1); border: 1px solid rgba(0,230,138,0.35); color: #6ee7b7; padding: 10px 18px; border-radius: 999px; font-size: 0.9rem; font-weight: 600; }
+    .grid { max-width: 1160px; margin: 28px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-4px); }
+    .card img { width: 100%; height: 155px; object-fit: cover; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .tag { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .card h2 { font-size: 1.3rem; margin-bottom: 8px; }
+    .price { font-size: 1.75rem; font-weight: 900; margin: 10px 0 14px; }
+    .price small { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    ul { list-style: none; margin-bottom: 22px; flex: 1; }
+    ul li { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 8px; padding-left: 18px; position: relative; }
+    ul li::before { content: "✔"; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+    .btn { display: block; text-align: center; padding: 13px; border-radius: 10px; font-weight: 800; text-decoration: none; transition: 0.2s; cursor: pointer; }
+    .about { max-width: 960px; margin: 45px auto 0; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; text-align: center; }
+    footer { max-width: 1120px; margin: 36px auto 30px; padding: 24px 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">APEXCORE <span>ENGINE</span><small>BY APEXCORE SOFTWARE</small></div>
+    <div class="region-switch">
+      <button id="btnArg" class="region-btn active" onclick="setRegion('ARG')">🇦🇷 Argentina ($ ARS)</button>
+      <button id="btnInt" class="region-btn" onclick="setRegion('INT')">🌎 Internacional (USD)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>12 Motores Independientes. 1 Solo Clic.</h1>
+    <p>Optimización profunda de Red/VPN, Hardware, Windows, Emuladores Free Fire y Streaming sin tocar archivos de tus juegos. 100% Anti-Cheat Safe.</p>
+    <div class="badge-garantia">🛡️ Garantía Vitalicia: Si cambiás tu PC o laptop en el futuro, te reenviamos tu licencia sin costo.</div>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <img src="Free_Portada.png" alt="ApexCore Engine Free Edition" />
+      <div class="card-body">
+        <div class="tag" style="color:#94a3b8;">Edición Gratuita</div>
+        <h2>Free Edition</h2>
+        <div class="price">$0 <small>Gratis para siempre</small></div>
+        <ul>
+          <li>Telemetría en vivo (CPU, GPU, RAM, SSD, Hz)</li>
+          <li>Limpieza rápida de memoria RAM y caché DNS</li>
+          <li>Actualizaciones automáticas incluidas</li>
+        </ul>
+        <a id="linkFree" href="#" target="_blank" rel="noopener" class="btn" style="background:#334155;color:#fff;">Descargar Gratis</a>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(0,230,138,0.4);">
+      <img src="Casual_PC_Portada.png" alt="ApexCore Engine Casual PC" />
+      <div class="card-body">
+        <div class="tag" style="color:#00e68a;">Más Elegido PC</div>
+        <h2>Jugador Casual PC</h2>
+        <div class="price" id="priceCasual">$9.900 ARS <small>Pago único vitalicio</small></div>
+        <ul>
+          <li>Latencia de Kernel clavada en 0.50 ms</li>
+          <li>Prioridad máxima de paquetes TCP/UDP + QoS</li>
+          <li>Escudo Anti-Crash (TdrDelay + Anti-OOM)</li>
+          <li>Mouse 1:1 sin aceleración + Limpiador de Shaders</li>
+        </ul>
+        <a id="linkCasual" href="#" target="_blank" rel="noopener" class="btn" style="background:#00e68a;color:#0b0d12;">Comprar con Mercado Pago</a>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(255,107,0,0.45);">
+      <img src="Emulator_Portada.png" alt="ApexCore Engine Emulator Free Fire" />
+      <div class="card-body">
+        <div class="tag" style="color:#ff6b00;">Especial Free Fire PC</div>
+        <h2>Jugador Emulador</h2>
+        <div class="price" id="priceEmu">$11.500 ARS <small>Pago único vitalicio</small></div>
+        <ul>
+          <li>Todo lo incluido en Jugador Casual PC</li>
+          <li>Núcleos físicos reales para BlueStacks / MSI / LDPlayer</li>
+          <li>GPU Dedicada forzada (OpenGL / DirectX)</li>
+          <li>Precisión de respuesta para levantar mira sin lag</li>
+        </ul>
+        <a id="linkEmu" href="#" target="_blank" rel="noopener" class="btn" style="background:#ff6b00;color:#0b0d12;">Comprar con Mercado Pago</a>
+      </div>
+    </div>
+
+    <div class="card" style="border-color:rgba(250,204,21,0.5);">
+      <img src="Stream_Pro_Portada.png" alt="ApexCore Engine Stream & Pro" />
+      <div class="card-body">
+        <div class="tag" style="color:#facc15;">Edición Completa (12 Motores)</div>
+        <h2>Jugador Stream & Pro</h2>
+        <div class="price" id="priceStream">$18.900 ARS <small>Pago único vitalicio</small></div>
+        <ul>
+          <li>Todos los motores de PC + Emulador incluidos</li>
+          <li>StreamGuard: OBS / Kick / TikTok Live sin dropped frames</li>
+          <li>Orquestador Adaptativo + Túneles VPN (MTU 1420)</li>
+          <li>Soporte prioritario y transferencia vitalicia de PC</li>
+        </ul>
+        <a id="linkStream" href="#" target="_blank" rel="noopener" class="btn" style="background:#facc15;color:#0b0d12;">Comprar con Mercado Pago</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div style="color:#00e68a;font-size:0.8rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;">Sobre Nuestra Empresa</div>
+    <h3 style="font-size:1.3rem;margin-bottom:10px;">ApexCore Software — Ingeniería de Rendimiento para PC</h3>
+    <p style="color:#94a3b8;font-size:0.95rem;max-width:760px;margin:0 auto;">Somos un estudio independiente dedicado a crear herramientas de optimización nativas, transparentes y 100% seguras para jugadores y creadores de contenido. Cada edición de ApexCore Engine cuenta con respaldo directo y garantía vitalicia de transferencia ante cambio de equipo.</p>
+  </section>
+
+  <footer>
+    <p><strong>ApexCore Engine v1.0</strong> — Creación original de <strong>ApexCore Software</strong>. Protegido por Ley 11.723 y tratados internacionales de propiedad intelectual.</p>
+    <p style="margin-top:6px;">Soporte oficial y garantía por cambio de PC: <a href="mailto:ApexCoreSoftware@outlook.com" style="color:#00e68a;">ApexCoreSoftware@outlook.com</a></p>
+  </footer>
+
+  <script>
+    const mpBase = "https://" + "mpago.la/";
+    const gumBase = "https://" + "https://gumroad.com";
+
+    const enlaces = {
+      FREE: gumBase + "ervxsz",
+      ARG: {
+        casual: { precio: "$9.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "2bJ4Dzn" },
+        emu:    { precio: "$11.500 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1DPHKNy" },
+        stream: { precio: "$18.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1sT4wvb" }
+      },
+      INT: {
+        casual: { precio: "USD 6,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "tmcjnu" },
+        emu:    { precio: "USD 7,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "kucvs" },
+        stream: { precio: "USD 12,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "gwuthg" }
+      }
+    };
+
+    function setRegion(region) {
+      document.getElementById("btnArg").classList.toggle("active", region === "ARG");
+      document.getElementById("btnInt").classList.toggle("active", region === "INT");
+
+      document.getElementById("linkFree").href = enlaces.FREE;
+
+      const d = enlaces[region];
+      document.getElementById("priceCasual").innerHTML = `${d.casual.precio} <small>Pago único vitalicio</small>`;
+      document.getElementById("linkCasual").textContent = d.casual.texto;
+      document.getElementById("linkCasual").href = d.casual.url;
+
+      document.getElementById("priceEmu").innerHTML = `${d.emu.precio} <small>Pago único vitalicio</small>`;
+      document.getElementById("linkEmu").textContent = d.emu.texto;
+      document.getElementById("linkEmu").href = d.emu.url;
+
+      document.getElementById("priceStream").innerHTML = `${d.stream.precio} <small>Pago único vitalicio</small>`;
+      document.getElementById("linkStream").textContent = d.stream.texto;
+      document.getElementById("linkStream").href = d.stream.url;
+    }
+
+    setRegion("ARG");
+  </script>
+</body>
+</html>
