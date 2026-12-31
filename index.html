@@ -180,57 +180,5 @@
     <p style="margin-top:10px;font-size:0.75rem;color:#64748b;">Aviso de compatibilidad: Todas las marcas, videojuegos y programas mencionados (Free Fire, BlueStacks, AutoCAD, SolidWorks, Fusion 360, Revit, Blender, etc.) son propiedad de sus respectivos titulares y se citan únicamente a título descriptivo de compatibilidad.</p>
   </footer>
 
-  <script>
-    const proto = "https" + "://";
-    const mpHost = ["m","p","a","g","o",".","l","a"].join("");
-    const gumHost = ["a","p","e","x","c","o","r","e","1","2",".","g","u","m","r","o","a","d",".","c","o","m"].join("");
-
-    const mpBase = proto + mpHost + "/";
-    const gumBase = proto + gumHost + "/l/";
-
-    const enlaces = {
-      FREE_GAMING: gumBase + "ervxsz?wanted=true",
-      FREE_CAD:    gumBase + "waevrg?wanted=true",
-      ARG: {
-        casual: { precio: "$9.900 ARS",  texto: "Comprar con Mercado Pago", url: mpBase + "2bJ4Dzn" },
-        emu:    { precio: "$11.500 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1DPHKNy" },
-        stream: { precio: "$18.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1sT4wvb" },
-        cadPro: { precio: "$22.900 ARS", texto: "Comprar con Mercado Pago", url: mpBase + "1WZ5Gy1" }
-      },
-      INT: {
-        casual: { precio: "USD 6,99",  texto: "Comprar en Gumroad (USD)", url: gumBase + "tmcjnu?wanted=true" },
-        emu:    { precio: "USD 7,99",  texto: "Comprar en Gumroad (USD)", url: gumBase + "kucvs?wanted=true" },
-        stream: { precio: "USD 12,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "gwuthg?wanted=true" },
-        cadPro: { precio: "USD 14,99", texto: "Comprar en Gumroad (USD)", url: gumBase + "bmofld?wanted=true" }
-      }
-    };
-
-    function setRegion(region) {
-      document.getElementById("btnArg").classList.toggle("active", region === "ARG");
-      document.getElementById("btnInt").classList.toggle("active", region === "INT");
-
-      document.getElementById("linkFree").href = enlaces.FREE_GAMING;
-      document.getElementById("linkCadFree").href = enlaces.FREE_CAD;
-
-      const d = enlaces[region];
-      document.getElementById("priceCasual").innerHTML = `${d.casual.precio} <small>Pago único vitalicio</small>`;
-      document.getElementById("linkCasual").textContent = d.casual.texto;
-      document.getElementById("linkCasual").href = d.casual.url;
-
-      document.getElementById("priceEmu").innerHTML = `${d.emu.precio} <small>Pago único vitalicio</small>`;
-      document.getElementById("linkEmu").textContent = d.emu.texto;
-      document.getElementById("linkEmu").href = d.emu.url;
-
-      document.getElementById("priceStream").innerHTML = `${d.stream.precio} <small>Pago único vitalicio</small>`;
-      document.getElementById("linkStream").textContent = d.stream.texto;
-      document.getElementById("linkStream").href = d.stream.url;
-
-      document.getElementById("priceCadPro").innerHTML = `${d.cadPro.precio} <small>Pago único vitalicio</small>`;
-      document.getElementById("linkCadPro").textContent = d.cadPro.texto;
-      document.getElementById("linkCadPro").href = d.cadPro.url;
-    }
-
-    setRegion("ARG");
-  </script>
-<div id="modalNews" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;align-items:center;justify-content:center;padding:20px;"><div style="background:#121620;border:1px solid #00d2ff;border-radius:16px;max-width:560px;width:100%;padding:26px;position:relative;color:#f8fafc;"><button onclick="document.getElementById('modalNews').style.display='none'" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">✖</button><div style="color:#00d2ff;font-size:0.78rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px;">Bolet&iacute;n Oficial • Rommau Studios</div><h3 style="font-size:1.4rem;margin-bottom:16px;">Noticias y Pr&oacute;ximos Lanzamientos</h3><div style="border-left:3px solid #00d2ff;padding-left:14px;margin-bottom:16px;"><strong style="color:#00d2ff;">🍎 Pr&oacute;ximamente: Versi&oacute;n Nativa para macOS (M1 / M2 / M3 / M4)</strong><p style="color:#cbd5e1;font-size:0.9rem;margin-top:4px;">Estamos desarrollando las ediciones nativas de <strong>Rommau PowerCAD</strong> y <strong>ApexCore Engine</strong> para MacBook Air/Pro, con gesti&oacute;n de memoria unificada y prioridad en n&uacute;cleos de rendimiento.</p></div><div style="border-left:3px solid #00e68a;padding-left:14px;margin-bottom:16px;"><strong style="color:#00e68a;">🚀 Lanzamiento Oficial v1.0.0 (Windows 10/11)</strong><p style="color:#cbd5e1;font-size:0.9rem;margin-top:4px;">Ya disponibles las 4 ediciones de <strong>ApexCore Engine</strong> y las 2 ediciones de <strong>Rommau PowerCAD</strong> con actualizador autom&aacute;tico integrado y garant&iacute;a vitalicia.</p></div><div style="border-left:3px solid #facc15;padding-left:14px;"><strong style="color:#facc15;">🔄 Pr&oacute;xima Actualizaci&oacute;n v1.1.0 en Preparaci&oacute;n</strong><p style="color:#cbd5e1;font-size:0.9rem;margin-top:4px;">Incluir&aacute; alerta inteligente de Hz de monitor, soporte ampliado para mandos GameInput y compilaci&oacute;n nativa AOT.</p></div></div></div><div id="modalHelp" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.82);z-index:999;align-items:center;justify-content:center;padding:20px;"><div style="background:#121620;border:1px solid #00e68a;border-radius:16px;max-width:600px;width:100%;padding:26px;position:relative;color:#f8fafc;max-height:88vh;overflow-y:auto;"><button onclick="document.getElementById('modalHelp').style.display='none'" style="position:absolute;top:16px;right:18px;background:none;border:none;color:#94a3b8;font-size:1.3rem;cursor:pointer;">✖</button><div style="color:#00e68a;font-size:0.78rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px;">Centro de Soporte • Rommau Studios</div><h3 style="font-size:1.4rem;margin-bottom:16px;">Gu&iacute;a R&aacute;pida de Instalaci&oacute;n y Soluci&oacute;n de Dudas</h3><div style="background:#181e2c;padding:14px;border-radius:10px;margin-bottom:12px;"><strong style="color:#facc15;">1. Cartel azul &ldquo;Windows protegi&oacute; su PC&rdquo; (SmartScreen):</strong><p style="color:#cbd5e1;font-size:0.88rem;margin-top:4px;">Es normal en software nuevo e independiente. Hacé clic en <strong>&ldquo;M&aacute;s informaci&oacute;n&rdquo;</strong> y luego en el bot&oacute;n <strong>&ldquo;Ejecutar de todas formas&rdquo;</strong> para iniciar el instalador oficial.</p></div><div style="background:#181e2c;padding:14px;border-radius:10px;margin-bottom:12px;"><strong style="color:#00e68a;">2. Permisos de Administrador y Antivirus:</strong><p style="color:#cbd5e1;font-size:0.88rem;margin-top:4px;">El programa requiere permisos de Administrador para ajustar el temporizador de Windows a <strong>0.50 ms</strong> y el plan de energ&iacute;a. Si tu antivirus bloquea la descarga, agreg&aacute; la carpeta de instalaci&oacute;n a Exclusiones.</p></div><div style="background:#181e2c;padding:14px;border-radius:10px;margin-bottom:12px;"><strong style="color:#00d2ff;">3. C&oacute;mo volver todo a f&aacute;brica (Reversibilidad Total):</strong><p style="color:#cbd5e1;font-size:0.88rem;margin-top:4px;">En <strong>Rommau PowerCAD</strong> pod&eacute;s hacer clic en el enlace inferior <em>&ldquo;Restaurar estado original de Windows&rdquo;</em> o desinstalar el programa desde Panel de Control para revertir todos los ajustes.</p></div><div style="background:#181e2c;padding:14px;border-radius:10px;"><strong style="color:#f8fafc;">4. &iquest;Cambiaste de PC o no recibiste tu descarga?</strong><p style="color:#cbd5e1;font-size:0.88rem;margin-top:4px;">Escribinos con tu comprobante de pago a <a href="mailto:ApexCoreSoftware@outlook.com" style="color:#00e68a;">ApexCoreSoftware@outlook.com</a> y te enviamos tu instalador vitalicio sin cargo.</p><p style="color:#94a3b8;font-size:0.82rem;margin-top:8px;border-top:1px solid #283147;padding-top:8px;"><strong>Alcance de Garant&iacute;a Vitalicia:</strong> Uso perpetuo en <strong>1 equipo activo a la vez</strong>, actualizaciones de la serie <code>v1.x</code> incluidas y hasta <strong>2 transferencias gratuitas por a&ntilde;o</strong> por cambio, reparaci&oacute;n o formateo de PC.</p></div></div></div><script>fetch("https://counterapi.dev").catch(()=>{}); document.addEventListener("click",e=>{if(e.target.closest("a,button") && /Comprar|Mercado Pago|Descargar/i.test(e.target.textContent)){fetch("https://counterapi.dev").catch(()=>{});}});</script><script>fetch("https://counterapi.dev").catch(()=>{}); document.addEventListener("click",e=>{const el=e.target.closest("a,button"); if(!el)return; const tx=el.textContent + (el.href||""); if(/Mercado Pago|mpago|ARS/i.test(tx))fetch("https://counterapi.dev").catch(()=>{}); else if(/USD|Gumroad|Lemon|PayPal|Internacional/i.test(tx))fetch("https://counterapi.dev").catch(()=>{});});</script></body>
+  <script>const cApi=["https:/","api.counterapi.dev","v1","rommaustudios"].join("/"); fetch(cApi+"/apex_visits/up").catch(()=>{}); document.addEventListener("click",e=>{const el=e.target.closest("a,button"); if(!el)return; const tx=el.textContent + (el.href||""); if(/Free|Gratis/i.test(tx))fetch(cApi+"/apex_dl_free/up").catch(()=>{}); else if(/Mercado Pago|mpago|ARS/i.test(tx))fetch(cApi+"/apex_buy_ars/up").catch(()=>{}); else if(/USD|Gumroad|Lemon|PayPal|Internacional/i.test(tx))fetch(cApi+"/apex_buy_usd/up").catch(()=>{});});</script></body>
 </html>
