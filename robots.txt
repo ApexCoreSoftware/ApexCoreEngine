@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apexcoresoftware.github.io/ApexCoreEngine/sitemap.xml
